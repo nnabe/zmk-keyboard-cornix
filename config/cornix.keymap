@@ -25,20 +25,24 @@
     behaviors {
         // Vial settings: tapping_term = 180ms, permissive_hold = 1
         // quick-tap-ms = 200ms for comfortable tap-then-hold key repeat
+
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
+
             flavor = "balanced";
             tapping-term-ms = <180>;
             quick-tap-ms = <200>;
         };
 
         // LT3(BSPC), LT3(SPACE)
+
         lt: layer_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&mo>, <&kp>;
+
             flavor = "balanced";
             tapping-term-ms = <180>;
             quick-tap-ms = <200>;
@@ -46,10 +50,12 @@
 
         // TD(6): SPACE / MO(1) (term 150ms, tap-hold repeats SPACE)
         // TD(7): BSPC  / MO(2) (term 150ms, tap-hold repeats BSPC)
+
         lt_thumb: layer_tap_thumb {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&mo>, <&kp>;
+
             flavor = "balanced";
             tapping-term-ms = <150>;
             quick-tap-ms = <220>;
@@ -58,26 +64,31 @@
         // TD(0): LS(N7) / LALT  (term 250ms)
         // TD(1): LS(N8) / LGUI  (term 250ms)
         // TD(2): LS(N9) / LCTRL (term 250ms)
+
         td_ht: tap_dance_hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
+
             flavor = "balanced";
             tapping-term-ms = <250>;
             quick-tap-ms = <120>;
         };
 
         // Right encoder scroll behavior for layers 1-4
+
         msc_encoder: msc_encoder {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
             bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
+
             tap-ms = <20>;
         };
     };
 
     macros {
         // M0: tap X then N ("xn" -> "ん")
+
         m0: m0 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -85,6 +96,7 @@
         };
 
         // M1: tap Y then A ("ya")
+
         m1: m1 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -92,6 +104,7 @@
         };
 
         // M2: tap Y then U ("yu")
+
         m2: m2 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -99,6 +112,7 @@
         };
 
         // M3: tap Y then O ("yo")
+
         m3: m3 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -110,27 +124,30 @@
         compatible = "zmk,combos";
 
         // Combo 0: D + F -> LANG2 (英数)
+
         combo_lang2 {
             timeout-ms = <50>;
-            key-positions = <LM2 LM1>;
-            layers = <BASE>;
+            key-positions = <LM2 LM1 15 16>;
+            layers = <0>;
             bindings = <&kp LANG2>;
         };
 
         // Combo 1: J + K -> LANG1 (かな)
+
         combo_lang1 {
             timeout-ms = <50>;
-            key-positions = <RM1 RM2>;
-            layers = <BASE>;
+            key-positions = <RM1 RM2 19 20>;
+            layers = <0>;
             bindings = <&kp LANG1>;
         };
 
         // Combo 2: Left inner thumb + Right inner thumb -> MO(3)
+
         combo_func {
             timeout-ms = <50>;
-            key-positions = <LH0 RH0>;
-            layers = <BASE NUM SYM>;
-            bindings = <&mo FUNC>;
+            key-positions = <LH0 RH0 43 44>;
+            layers = <0 1 2>;
+            bindings = <&mo 3>;
         };
     };
 
@@ -140,59 +157,82 @@
         base_layer {
             display-name = "Base";
             bindings = <
-&none  &kp Q         &kp W         &kp E         &kp R          &kp T                                  &kp Y              &kp U          &kp I         &kp O             &kp P   &none
-&none  &kp A         &hm LGUI S    &hm LALT D    &hm LCTRL F    &kp G                                  &kp H              &hm RCTRL J    &hm RALT K    &hm RGUI MINUS    &m0     &none
-&none  &kp Z         &kp X         &kp C         &kp V          &kp B          &none           &none   &kp N              &kp M          &kp COMMA     &kp DOT           &kp L   &none
-&none  &none         &none         &mo MOUSE     &hm LSHFT TAB  &lt_thumb NUM SPACE                    &lt_thumb SYM BSPC &hm RSHFT RET  &none         &none             &none   &none
+&none  &kp Q  &kp L       &kp P       &kp COMMA      &kp DOT                          &kp F             &kp W          &kp R       &kp Y       &kp U  &none
+&none  &kp S  &hm LGUI I  &hm LALT A  &hm LCTRL O    &kp MINUS                        &kp K             &hm RCTRL T    &hm RALT N  &hm RGUI E  &kp H  &none
+&none  &kp Z  &kp X       &kp C       &kp V          &m0                &none  &none  &kp G             &kp D          &kp M       &kp J       &kp B  &none
+&to 5  &none  &none       &mo 4       &hm LSHFT TAB  &lt_thumb 1 SPACE                &lt_thumb 2 BSPC  &hm RSHFT RET  &none       &none       &none  &none
             >;
+
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp C_BRI_UP C_BRI_DN>;
         };
 
         num_layer {
             display-name = "Num";
             bindings = <
-&none  &kp LS(EQUAL)  &kp EQUAL      &kp LS(SEMI)  &kp Q           &kp J                                  &kp Y         &kp LS(COMMA)  &kp LS(MINUS)  &kp LS(DOT)  &kp LS(N5)  &none
-&none  &kp N1         &hm LGUI N2    &hm LALT N3   &hm LSHFT N4    &kp N5                                 &kp N6        &hm RCTRL N7   &hm RALT N8    &hm RGUI N9  &kp N0      &none
-&none  &kp LS(N4)     &kp LS(SQT)    &kp FSLH      &kp LC(PG_UP)   &kp LC(PG_DN)  &none           &none   &kp LS(INT1)  &kp LS(N1)     &kp LS(FSLH)   &kp SQT      &kp SEMI    &none
-&none  &none          &none          &trans        &trans          &trans                                 &lt FUNC BSPC &trans         &trans         &none        &none       &none
+&none  &kp LS(EQUAL)  &kp EQUAL    &kp LS(SEMI)  &kp Q          &kp J                        &kp Y         &kp LS(COMMA)  &kp LS(MINUS)  &kp LS(DOT)  &kp LS(N5)  &none
+&none  &kp N1         &hm LGUI N2  &hm LALT N3   &hm LSHFT N4   &kp N5                       &kp N6        &hm RCTRL N7   &hm RALT N8    &hm RGUI N9  &kp N0      &none
+&none  &kp LS(N4)     &kp LS(SQT)  &kp FSLH      &kp LC(PG_UP)  &kp LC(PG_DN)  &none  &none  &kp LS(INT1)  &kp LS(N1)     &kp LS(FSLH)   &kp SQT      &kp SEMI    &none
+&none  &none          &none        &trans        &trans         &trans                       &lt 3 BSPC    &trans         &trans         &none        &none       &none
             >;
+
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_encoder>;
         };
 
         sym_layer {
             display-name = "Sym";
             bindings = <
-&none  &kp LBKT      &kp RBKT        &kp LS(N2)        &kp NON_US_HASH     &none                                    &kp DEL    &kp ESC           &kp UP    &kp LS(CAPS)       &none          &none
-&none  &kp LS(N3)    &td_ht LGUI LS(N8) &td_ht LALT LS(N7) &td_ht LCTRL LS(N9) &kp LS(N6)                           &kp HOME   &kp LEFT          &kp DOWN  &kp RIGHT          &kp C_BRI_UP   &kp LG(LS(S))
-&none  &kp INT1      &kp LS(RBKT)    &kp LS(LBKT)      &kp LS(NON_US_HASH) &kp LS(INT3)    &none           &none    &kp END    &kp LG(LS(LEFT))  &kp F2    &kp LG(LS(RIGHT))  &kp C_BRI_DN   &kp LG(LS(T))
-&none  &none         &trans          &trans            &trans              &lt FUNC SPACE                           &trans     &trans            &trans    &none              &none          &none
+&none  &kp LBKT    &kp RBKT              &kp LS(N2)            &kp NON_US_HASH        &none                       &kp DEL   &kp ESC           &kp UP    &kp LS(CAPS)       &none         &none
+&none  &kp LS(N3)  &td_ht (LGUI) LS(N8)  &td_ht (LALT) LS(N7)  &td_ht (LCTRL) LS(N9)  &kp LS(N6)                  &kp HOME  &kp LEFT          &kp DOWN  &kp RIGHT          &kp C_BRI_UP  &kp LG(LS(S))
+&none  &kp INT1    &kp LS(RBKT)          &kp LS(LBKT)          &kp LS(NON_US_HASH)    &kp LS(INT3)  &none  &none  &kp END   &kp LG(LS(LEFT))  &kp F2    &kp LG(LS(RIGHT))  &kp C_BRI_DN  &kp LG(LS(T))
+&none  &none       &trans                &trans                &trans                 &lt 3 SPACE                 &trans    &trans            &trans    &none              &none         &none
             >;
+
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_encoder>;
         };
 
         func_layer {
             display-name = "Func";
+
             // USER00-02 -> BT_SEL 0-2, USER05 -> BT_CLR, USER06 -> OUT_TOG, USER07 -> bootloader
             // T position -> &studio_unlock (ZMK Studio / DYA Studio)
+
             bindings = <
-&none    &none          &none         &bt BT_CLR    &bootloader    &studio_unlock                         &none   &kp INS     &kp C_VOL_UP  &kp PG_UP  &none           &none
-&kp F1   &bt BT_SEL 0   &bt BT_SEL 1  &bt BT_SEL 2  &none          &out OUT_TOG                           &none   &kp C_MUTE  &kp C_VOL_DN  &kp PG_DN  &none           &kp F12
-&none    &hm LCTRL F2   &hm LGUI F3   &hm LALT F4   &hm LSHFT F5   &kp F6         &none           &none   &kp F7  &hm RSHFT F8 &hm RALT F9  &hm RGUI F10 &hm RCTRL F11 &none
-&none    &none          &none         &none         &none          &none                                  &none   &none       &none         &none      &none           &none
+&none   &none         &none         &bt BT_CLR    &bootloader   &studio_unlock                &none   &kp INS       &kp C_VOL_UP  &kp PG_UP     &none          &none
+&kp F1  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none         &out OUT_TOG                  &none   &kp C_MUTE    &kp C_VOL_DN  &kp PG_DN     &none          &kp F12
+&none   &hm LCTRL F2  &hm LGUI F3   &hm LALT F4   &hm LSHFT F5  &kp F6          &none  &none  &kp F7  &hm RSHFT F8  &hm RALT F9   &hm RGUI F10  &hm RCTRL F11  &none
+&none   &none         &none         &none         &none         &none                         &none   &none         &none         &none         &none          &none
             >;
+
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_encoder>;
         };
 
         mouse_layer {
             display-name = "Mouse";
+
             // Note: KC_ACL2 on inner right thumb (pos 44) has no direct 1:1 ZMK keycode, mapped to &none
+
             bindings = <
-&none  &none      &none     &none     &none      &none                                  &none           &none           &mmv MOVE_UP    &none            &none  &none
-&none  &kp LCTRL  &kp LGUI  &kp LALT  &kp LSHFT  &none                                  &msc SCRL_UP    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &none  &none
-&none  &none      &none     &none     &none      &none  &kp C_MUTE      &none           &msc SCRL_DOWN  &msc SCRL_LEFT  &mkp MB3        &msc SCRL_RIGHT  &none  &none
-&none  &none      &none     &none     &none      &none                                  &none           &mkp MB1        &mkp MB2        &none            &none  &none
+&none  &none      &none     &none     &none      &none                     &none           &none           &mmv MOVE_UP    &none            &none  &none
+&none  &kp LCTRL  &kp LGUI  &kp LALT  &kp LSHFT  &none                     &msc SCRL_UP    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &none  &none
+&none  &none      &none     &none     &none      &none  &kp C_MUTE  &none  &msc SCRL_DOWN  &msc SCRL_LEFT  &mkp MB3        &msc SCRL_RIGHT  &none  &none
+&none  &none      &none     &none     &none      &none                     &none           &mkp MB1        &mkp MB2        &none            &none  &none
             >;
+
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_encoder>;
+        };
+
+        qwerty {
+            display-name = "Base";
+            bindings = <
+&none  &kp Q  &kp W       &kp E       &kp R          &kp T                            &kp Y             &kp U          &kp I       &kp O       &kp P      &none
+&none  &kp A  &hm LGUI S  &hm LALT D  &hm LCTRL F    &kp G                            &kp H             &hm RCTRL J    &hm RALT K  &hm RGUI L  &kp MINUS  &none
+&none  &kp Z  &kp X       &kp C       &kp V          &kp B              &none  &none  &kp N             &kp M          &kp COMMA   &kp DOT     &kp FSLH   &none
+&to 0  &none  &none       &mo 4       &hm LSHFT TAB  &lt_thumb 1 SPACE                &lt_thumb 2 BSPC  &hm RSHFT RET  &none       &none       &none      &none
+            >;
+
+            sensor-bindings =
+                <&inc_dec_kp C_VOL_UP C_VOL_DN>,
+                <&inc_dec_kp C_BRI_UP C_BRI_DN>;
         };
     };
 };
