@@ -23,14 +23,15 @@
 
 / {
     behaviors {
-        // Vial settings: tapping_term = 180ms, quick_tap_term = 120ms, permissive_hold = 1
+        // Vial settings: tapping_term = 180ms, permissive_hold = 1
+        // quick-tap-ms = 200ms for comfortable tap-then-hold key repeat
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
             flavor = "balanced";
             tapping-term-ms = <180>;
-            quick-tap-ms = <120>;
+            quick-tap-ms = <200>;
         };
 
         // LT3(BSPC), LT3(SPACE)
@@ -40,7 +41,7 @@
             bindings = <&mo>, <&kp>;
             flavor = "balanced";
             tapping-term-ms = <180>;
-            quick-tap-ms = <120>;
+            quick-tap-ms = <200>;
         };
 
         // TD(6): SPACE / MO(1) (term 150ms, tap-hold repeats SPACE)
@@ -51,7 +52,7 @@
             bindings = <&mo>, <&kp>;
             flavor = "balanced";
             tapping-term-ms = <150>;
-            quick-tap-ms = <150>;
+            quick-tap-ms = <220>;
         };
 
         // TD(0): LS(N7) / LALT  (term 250ms)
