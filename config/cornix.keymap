@@ -149,6 +149,12 @@
             layers = <0 1 2>;
             bindings = <&mo 3>;
         };
+
+        xn {
+            bindings = <&m0>;
+            key-positions = <20 21>;
+            layers = <0>;
+        };
     };
 
     keymap {
@@ -157,9 +163,9 @@
         o24 {
             display-name = "o24";
             bindings = <
-&none  &kp Q  &kp L       &kp P       &kp COMMA      &kp DOT                          &kp F             &kp W          &kp R       &kp Y       &kp U  &none
-&none  &kp S  &hm LGUI I  &hm LALT A  &hm LCTRL O    &kp MINUS                        &kp K             &hm RCTRL T    &hm RALT N  &hm RGUI E  &kp H  &none
-&none  &kp Z  &kp X       &kp C       &kp V          &m0                &none  &none  &kp G             &kp D          &kp M       &kp J       &kp B  &none
+&none  &kp Q  &kp L       &kp U       &kp COMMA      &kp DOT                          &kp F             &kp W          &kp R       &kp Y       &kp P  &none
+&none  &kp E  &hm LGUI I  &hm LALT A  &hm LCTRL O    &kp MINUS                        &kp K             &hm RCTRL T    &hm RALT N  &hm RGUI S  &kp H  &none
+&none  &kp Z  &kp X       &kp C       &kp V          &kp SEMICOLON      &none  &none  &kp G             &kp D          &kp M       &kp J       &kp B  &none
 &to 5  &none  &none       &mo 4       &hm LSHFT TAB  &lt_thumb 1 SPACE                &lt_thumb 2 BSPC  &hm RSHFT RET  &none       &none       &none  &none
             >;
 
